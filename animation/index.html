@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#bfe8ff}
+body{font-family:"Trebuchet MS",Arial,sans-serif}
+.world{position:absolute;inset:0;overflow:hidden;background:#5d6268;animation:world 180s linear forwards}
+.sky{position:absolute;inset:0;background:linear-gradient(#8ed1ed,#dff7fb);opacity:0;animation:skyReveal 180s linear forwards}
+.sun{position:absolute;width:500px;height:500px;border-radius:50%;left:-420px;top:-180px;background:radial-gradient(circle,#fffdf1 0,#fff7b8 22%,rgba(255,224,123,.35) 44%,transparent 67%);filter:blur(3px);opacity:0;animation:sunReveal 180s linear forwards}
+.ground{position:absolute;left:-5%;right:-5%;bottom:-4%;height:38%;background:#9fa3a5;clip-path:ellipse(70% 48% at 50% 78%);animation:groundReveal 180s linear forwards}
+.path{position:absolute;left:40%;bottom:-8%;width:24%;height:47%;background:#cfd0cb;clip-path:polygon(43% 100%,57% 100%,62% 0,38% 0);opacity:.9;animation:pathReveal 180s linear forwards}
+.gate{position:absolute;right:12%;bottom:22%;width:160px;height:230px;opacity:.85;animation:gateFade 180s linear forwards}
+.gate .post{position:absolute;bottom:0;width:34px;height:220px;background:#35383b;border-radius:8px 8px 0 0}
+.gate .post:last-child{right:0}.gate .arch{position:absolute;left:17px;right:17px;top:0;height:82px;border:26px solid #35383b;border-bottom:0;border-radius:90px 90px 0 0}
+.gate .shadow{position:absolute;left:-55px;right:-55px;bottom:-20px;height:35px;border-radius:50%;background:#25282b;filter:blur(12px);opacity:.6}
+.person,.jesus{position:absolute;width:180px;height:280px;bottom:19%;left:40%;animation:personMove 180s linear forwards;filter:drop-shadow(0 14px 12px rgba(40,40,50,.18))}
+.person .head,.jesus .head{position:absolute;left:55px;top:20px;width:70px;height:72px;border-radius:48% 48% 44% 44%;background:#ffd8bd}
+.person .hair{position:absolute;left:48px;top:10px;width:84px;height:50px;border-radius:50px 50px 18px 18px;background:#6b5960}
+.person .hair:before{content:"";position:absolute;width:24px;height:48px;left:-3px;top:18px;border-radius:20px;background:#6b5960}.person .hair:after{content:"";position:absolute;width:24px;height:48px;right:-3px;top:18px;border-radius:20px;background:#6b5960}
+.person .body{position:absolute;left:48px;top:92px;width:84px;height:112px;border-radius:36px 36px 20px 20px;background:#7faed2}
+.person .body:after{content:"";position:absolute;left:16px;bottom:-16px;width:52px;height:42px;border-radius:12px;background:#657e9d}
+.person .leg{position:absolute;top:194px;width:22px;height:52px;border-radius:12px;background:#ffd0aa}.person .leg.left{left:58px}.person .leg.right{right:58px}
+.person .arm{position:absolute;top:108px;width:20px;height:82px;border-radius:12px;background:#ffd8bd;transform-origin:top}.person .arm.left{left:38px;transform:rotate(8deg)}.person .arm.right{right:38px;transform:rotate(-8deg)}
+.person .face{position:absolute;left:62px;top:52px;width:56px;height:12px}.person .eye{position:absolute;width:8px;height:8px;border-radius:50%;background:#493b3f}.person .eye.left{left:8px}.person .eye.right{right:8px}
+.person .tear{position:absolute;left:58px;top:67px;width:7px;height:13px;border-radius:50%;background:#74c7df;opacity:.8;animation:tear 180s linear forwards}
+.person .smile{position:absolute;left:73px;top:69px;width:34px;height:20px;border-bottom:4px solid #a26067;border-radius:0 0 30px 30px;opacity:0;animation:smile 180s linear forwards}
+.jesus{left:66%;bottom:19%;opacity:0;transform:scale(.75);animation:jesusMove 180s linear forwards}
+.jesus .head{background:#f1c5a2}.jesus .hair{position:absolute;left:38px;top:5px;width:104px;height:82px;border-radius:48px 48px 26px 26px;background:#9a6949}.jesus .hair:after{content:"";position:absolute;left:-8px;top:34px;width:120px;height:66px;border-radius:28px 28px 45px 45px;background:#9a6949;clip-path:polygon(0 0,100% 0,86% 100%,73% 77%,60% 100%,48% 75%,34% 100%,20% 76%,12% 100%)}
+.jesus .body{position:absolute;left:28px;top:88px;width:124px;height:146px;border-radius:55px 55px 18px 18px;background:#fffaf0;border:3px solid #eee1bd}.jesus .sash{position:absolute;left:50px;top:103px;width:80px;height:120px;background:#d87562;clip-path:polygon(35% 0,60% 0,100% 100%,0 100%)}
+.jesus .arm{position:absolute;top:110px;width:24px;height:92px;border-radius:14px;background:#f1c5a2;transform-origin:top}.jesus .arm.left{left:24px;transform:rotate(32deg)}.jesus .arm.right{right:24px;transform:rotate(-38deg);animation:jesusHand 180s linear forwards}
+.jesus .feet{position:absolute;left:55px;top:228px;width:70px;height:22px;border-radius:20px;background:#80604a}
+.jesus .face{position:absolute;left:66px;top:53px;width:48px;height:14px}.jesus .eye{position:absolute;width:8px;height:8px;border-radius:50%;background:#4b3b35}.jesus .eye.left{left:4px}.jesus .eye.right{right:4px}
+.jesus .smile{position:absolute;left:68px;top:68px;width:44px;height:20px;border-bottom:4px solid #b57a69;border-radius:0 0 30px 30px}
+.jesus .halo{position:absolute;left:49px;top:-13px;width:82px;height:82px;border:7px solid rgba(255,235,142,.95);border-radius:50%;box-shadow:0 0 30px 12px rgba(255,223,119,.75);animation:halo 180s linear forwards}
+.jesusGlow{position:absolute;width:330px;height:330px;left:58%;top:30%;border-radius:50%;background:radial-gradient(circle,rgba(255,248,183,.88),rgba(255,221,122,.28) 42%,transparent 67%);opacity:0;animation:jesusGlow 180s linear forwards}
+.flowers,.stars,.shadows{position:absolute;inset:0;pointer-events:none}
+.flower{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff1a8;box-shadow:10px 0 #f5b6c8,-10px 0 #cbbcff,0 10px #ffd3a8,0 -10px #fff7e1;opacity:0;animation:flowerReveal 180s linear forwards}
+.star{position:absolute;width:8px;height:8px;background:#fff7b3;transform:rotate(45deg);opacity:0;box-shadow:0 0 12px #fff0a0;animation:starReveal 180s linear forwards}
+.shadow{position:absolute;width:180px;height:240px;border-radius:50%;background:radial-gradient(ellipse,rgba(20,23,25,.65),transparent 67%);filter:blur(16px);opacity:.5;animation:shadowFade 180s linear forwards}
+.title{position:absolute;left:10%;right:10%;bottom:11%;text-align:center;color:#fff;font-size:54px;font-weight:700;line-height:1.25;text-shadow:0 4px 18px rgba(91,83,128,.35);opacity:0;animation:titleReveal 180s linear forwards}
+.title span{display:block;font-size:74px;margin-top:18px}
+@keyframes world{0%,44.999%{background:#5d6268}45%,100%{background:#bfe8ff}}
+@keyframes skyReveal{0%,44.999%{opacity:0}45%,100%{opacity:1}}
+@keyframes sunReveal{0%,44.999%{opacity:0}45%,100%{opacity:1}}
+@keyframes groundReveal{0%,44.999%{background:#9fa3a5}45%,100%{background:#86cfaf}}
+@keyframes pathReveal{0%,44.999%{background:#cfd0cb}45%,100%{background:#f1dfac}}
+@keyframes gateFade{0%,55%{filter:brightness(.55);opacity:.85}75%,100%{filter:brightness(.7);opacity:.08}}
+@keyframes personMove{0%,20%{left:40%;transform:translateY(0) scale(.98)}35%,43%{left:43%;transform:translateY(-2px) scale(.98)}44%,55%{left:43%;transform:translateY(-2px) scale(.98)}56%,61%{left:46%;transform:translateY(-2px) scale(.98)}62%,68%{left:48%;transform:translateY(-2px) scale(.98)}69%,100%{left:43%;transform:translateY(-2px) scale(.98)}}
+@keyframes jesusMove{0%,44.999%{left:66%;opacity:0;transform:scale(.75)}45%,50%{left:60%;opacity:1;transform:scale(.75)}55%,100%{left:54%;opacity:1;transform:scale(.95)}}
+@keyframes jesusGlow{0%,44.999%{opacity:0}45%,100%{opacity:.85}}
+@keyframes jesusHand{0%,58%{transform:rotate(-38deg)}59%,100%{transform:rotate(-70deg)}}
+@keyframes halo{0%,44.999%{opacity:0}45%,100%{opacity:1}}
+@keyframes tear{0%,55%{opacity:.8;transform:translateY(0)}65%,100%{opacity:0;transform:translateY(15px)}}
+@keyframes smile{0%,69%{opacity:0}72%,100%{opacity:1}}
+@keyframes flowerReveal{0%,68%{opacity:0;transform:translateY(20px) scale(.5)}72%,100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes starReveal{0%,60%{opacity:0}67%,100%{opacity:.9}}
+@keyframes shadowFade{0%,55%{opacity:.5}75%,100%{opacity:0}}
+@keyframes titleReveal{0%,83%{opacity:0;transform:translateY(24px)}86%,100%{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="world">
+  <div class="sky"></div><div class="sun"></div><div class="jesusGlow"></div>
+  <div class="ground"></div><div class="path"></div>
+  <div class="gate"><div class="post"></div><div class="post"></div><div class="arch"></div><div class="shadow"></div></div>
+  <div class="shadows">
+    <div class="shadow" style="left:8%;bottom:18%"></div><div class="shadow" style="left:28%;bottom:4%"></div><div class="shadow" style="right:15%;bottom:8%"></div>
+  </div>
+  <div class="person">
+    <div class="hair"></div><div class="head"></div><div class="face"><div class="eye left"></div><div class="eye right"></div></div><div class="tear"></div><div class="smile"></div>
+    <div class="body"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div>
+  </div>
+  <div class="jesus">
+    <div class="halo"></div><div class="hair"></div><div class="head"></div><div class="face"><div class="eye left"></div><div class="eye right"></div></div><div class="smile"></div>
+    <div class="body"></div><div class="sash"></div><div class="arm left"></div><div class="arm right"></div><div class="feet"></div>
+  </div>
+  <div class="flowers">
+    <div class="flower" style="left:8%;bottom:21%"></div><div class="flower" style="left:17%;bottom:12%"></div><div class="flower" style="left:27%;bottom:25%"></div><div class="flower" style="right:16%;bottom:18%"></div><div class="flower" style="right:8%;bottom:29%"></div><div class="flower" style="left:55%;bottom:10%"></div><div class="flower" style="right:30%;bottom:14%"></div>
+  </div>
+  <div class="stars">
+    <div class="star" style="left:12%;top:18%"></div><div class="star" style="left:26%;top:34%"></div><div class="star" style="left:48%;top:16%"></div><div class="star" style="right:18%;top:24%"></div><div class="star" style="right:30%;top:40%"></div><div class="star" style="left:36%;top:9%"></div>
+  </div>
+  <div class="title">Even when we were walking toward darkness…<span>He came to save us. 💛</span></div>
+</div>
+</body>
+</html>
